@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>STYLEHUB | Women's Fashion</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header>
+        <nav class="navbar">
+
+            <a href="#home" class="logo">STYLEHUB<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#categories">Categories</a>
+                <a href="#products">Shop</a>
+                <a href="#about">About</a>
+            </div>
+
+            <div class="nav-actions">
+
+                <button class="nav-icon" onclick="showWishlist()">
+                    ♡ <span id="wishlist-count">0</span>
+                </button>
+
+                <button class="nav-icon" onclick="showCart()">
+                    Bag <span id="cart-count">0</span>
+                </button>
+
+            </div>
+
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="eyebrow">YOUR STYLE, YOUR STORY</p>
+
+            <h1>
+                Elegance is<br>
+                always in style.
+            </h1>
+
+            <p>
+                Discover clothing and accessories
+                that make every moment special.
+            </p>
+
+            <a href="#products" class="primary-btn">
+                Explore Collection
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img src="images/banner.jpg"
+                 alt="Women's Fashion Collection">
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES SECTION -->
+
+    <section class="section" id="categories">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">EXPLORE OUR COLLECTION</p>
+
+            <h2>Shop by Category</h2>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            <div class="category-card"
+                 onclick="filterCategory('Clothing')">
+
+                <img src="images/coord set.jpg"
+                     alt="Women's Clothing">
+
+                <h3>Clothing</h3>
+
+            </div>
+
+
+            <div class="category-card"
+                 onclick="filterCategory('Western Wear')">
+
+                <img src="images/classic white tee.jpg"
+                     alt="Western Wear">
+
+                <h3>Western Wear</h3>
+
+            </div>
+
+
+            <div class="category-card"
+                 onclick="filterCategory('Ethnic Wear')">
+
+                <img src="images/anarkali.jpg"
+                     alt="Ethnic Wear">
+
+                <h3>Ethnic Wear</h3>
+
+            </div>
+
+
+            <div class="category-card"
+                 onclick="filterCategory('Accessories')">
+
+                <img src="images/pearl necklaces.jpg"
+                     alt="Women's Accessories">
+
+                <h3>Accessories</h3>
+
+            </div>
+
+
+            <div class="category-card"
+                 onclick="filterCategory('Footwear')">
+
+                <img src="images/Nude Flats.jpg"
+                     alt="Women's Footwear">
+
+                <h3>Footwear</h3>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS SECTION -->
+
+    <section class="section products-section" id="products">
+
+        <div class="section-heading">
+
+            <p class="eyebrow">CURATED JUST FOR YOU</p>
+
+            <h2>Our Collection</h2>
+
+            <p>Find your next favourite look.</p>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="shop-controls">
+
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search products..."
+                oninput="renderProducts()"
+            >
+
+
+            <select
+                id="category-filter"
+                onchange="renderProducts()"
+            >
+
+                <option value="All">All Products</option>
+
+                <option value="Clothing">Clothing</option>
+
+                <option value="Western Wear">Western Wear</option>
+
+                <option value="Ethnic Wear">Ethnic Wear</option>
+
+                <option value="Accessories">Accessories</option>
+
+                <option value="Footwear">Footwear</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- PRODUCTS WILL BE DISPLAYED THROUGH JAVASCRIPT -->
+
+        <div class="product-grid" id="product-list"></div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about-section" id="about">
+
+        <p class="eyebrow">A LITTLE ABOUT US</p>
+
+        <h2>Style that feels like you.</h2>
+
+        <p>
+            STYLEHUB celebrates individuality, confidence
+            and everyday elegance. Discover pieces that
+            help you express your personal style.
+        </p>
+
+    </section>
+
+
+    <!-- NEWSLETTER SECTION -->
+
+    <section class="newsletter">
+
+        <h2>Stay in Style</h2>
+
+        <p>
+            Get updates about our latest collections
+            and new arrivals.
+        </p>
+
+        <form onsubmit="subscribe(event)">
+
+            <input
+                type="email"
+                id="newsletter-email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <button type="submit">
+                Subscribe
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>STYLEHUB.</h2>
+
+        <p>Fashion made for you.</p>
+
+        <div>
+
+            <a href="#home">Home</a>
+
+            <a href="#products">Shop</a>
+
+            <a href="#about">About</a>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 STYLEHUB. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- PRODUCT DETAILS MODAL -->
+
+    <div class="modal" id="product-modal">
+
+        <div class="modal-content product-detail">
+
+            <button
+                class="close-btn"
+                onclick="closeModal('product-modal')">
+                ×
+            </button>
+
+            <div id="product-detail-content"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CART MODAL -->
+
+    <div class="modal" id="cart-modal">
+
+        <div class="modal-content">
+
+            <button
+                class="close-btn"
+                onclick="closeModal('cart-modal')">
+                ×
+            </button>
+
+            <h2>Your Shopping Bag</h2>
+
+            <div id="cart-items"></div>
+
+            <div class="cart-total" id="cart-total"></div>
+
+            <button
+                class="primary-btn full-btn"
+                onclick="openCheckout()">
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- WISHLIST MODAL -->
+
+    <div class="modal" id="wishlist-modal">
+
+        <div class="modal-content">
+
+            <button
+                class="close-btn"
+                onclick="closeModal('wishlist-modal')">
+                ×
+            </button>
+
+            <h2>Wishlist ♡</h2>
+
+            <div id="wishlist-items"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CHECKOUT MODAL -->
+
+    <div class="modal" id="checkout-modal">
+
+        <div class="modal-content">
+
+            <button
+                class="close-btn"
+                onclick="closeModal('checkout-modal')">
+                ×
+            </button>
+
+            <h2>Delivery Details</h2>
+
+
+            <form
+                id="checkout-form"
+                onsubmit="placeOrder(event)"
+            >
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+
+                <label>Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="Enter 10-digit mobile number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+
+                <label>Email Address</label>
+
+                <input
+                    type="email"
+                    id="customer-email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+
+                <label>Full Delivery Address</label>
+
+                <textarea
+                    id="customer-address"
+                    rows="3"
+                    placeholder="House number, street, area"
+                    required
+                ></textarea>
+
+
+                <label>City</label>
+
+                <input
+                    type="text"
+                    id="customer-city"
+                    placeholder="Enter your city"
+                    required
+                >
+
+
+                <label>PIN Code</label>
+
+                <input
+                    type="text"
+                    id="customer-pincode"
+                    placeholder="Enter 6-digit PIN code"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    required
+                >
+
+
+                <div id="checkout-summary"></div>
+
+
+                <button
+                    type="submit"
+                    class="primary-btn full-btn">
+                    Place Order
+                </button>
+
+
+                <p class="payment-note">
+                    Demo checkout – no actual payment will be processed.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ORDER SUCCESS MODAL -->
+
+    <div class="modal" id="success-modal">
+
+        <div class="modal-content success-content">
+
+            <h2>Thank You! ♡</h2>
+
+            <p>Your order has been placed successfully.</p>
+
+            <p id="order-number"></p>
+
+            <button
+                class="primary-btn"
+                onclick="finishOrder()">
+                Continue Shopping
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
